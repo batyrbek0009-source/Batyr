@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SMM аудит: TikTok + Instagram</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&family=PT+Serif:wght@700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: адал, нақты аудит — бар деректі көрсетеді, жоғын жасырмайды.
+   IDEA: музей экспонатының паспорты: әр факт этикеткамен, «дерек жоқ» деген жерлер бос витрина сияқты.
+   PICTURE: Рилс №1-дің 89 секундтық уақыт сызығы: сәлемдесу, хук, оқиға, CTA аймақтары.
+   COLOUR and TYPE: музей залының қою бордо түсі + алтын логотип + хук қорабының ащы қызылы; PT Serif тақырыптарға, Montserrat (рилс субтитрінің қарпі) мәтінге.
+   LAYOUT: жоғарыда тұжырым мен уақыт сызығы, сосын бөлімдер: дерек, аудит, стратегия, жоспар, ақша, 30/90 күн. */
+:root{color-scheme:light dark;
+--bg:light-dark(#fbf8f4,#1a0f10);--ink:light-dark(#22181a,#f3ebe6);--mut:light-dark(#6d5f5f,#bba9a6);
+--wine:light-dark(#4a1a1f,#2c1316);--gold:light-dark(#9a7420,#d9b45a);--red:#d7262e;--card:light-dark(#fff,#241618);--rule:light-dark(#e6dcd4,#3b2a2c);--ok:light-dark(#2f6b3a,#7fc28b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Montserrat,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"PT Serif",Georgia,serif;line-height:1.1;text-wrap:balance;margin:0 0 .5em}
+h1{font-size:clamp(30px,4.6vw,50px)}h2{font-size:clamp(24px,3vw,34px)}h3{font-size:19px}
+p{max-width:70ch}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.hero{background:var(--wine);color:#f6ece4}
+.hero .lede{font-size:17px;color:#e8d9cf;max-width:62ch}
+.hero .gold{color:#e2bf68}
+.nav{display:flex;gap:6px;flex-wrap:wrap;margin-top:22px}
+.nav a{color:#f6ece4;text-decoration:none;border:1px solid #ffffff33;border-radius:99px;padding:8px 14px;font-size:14px;min-height:40px;display:inline-flex;align-items:center}
+.nav a:hover,.nav a:focus-visible{background:#ffffff1a;outline:2px solid #e2bf68}
+.fig{position:relative;min-height:230px;margin-top:26px;background:#00000026;border-radius:14px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.alert{border-left:4px solid var(--red);background:var(--card);padding:16px 20px;border-radius:0 10px 10px 0;margin:0 0 22px}
+.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr))}
+.card{background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:18px 20px}
+.card h3{margin-bottom:.3em}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:2px 9px;border-radius:99px;background:var(--rule);color:var(--ink)}
+.tag.r{background:var(--red);color:#fff}.tag.g{background:var(--ok);color:#fff}
+table{border-collapse:collapse;width:100%;background:var(--card);font-size:15px}
+th,td{border-bottom:1px solid var(--rule);padding:10px 12px;text-align:left;vertical-align:top}
+th{font-weight:600;color:var(--mut);font-size:14px}
+td.na{color:var(--red);font-weight:600;white-space:nowrap}
+.scroll{overflow-x:auto}
+ul{padding-left:1.2em}li{margin:.25em 0}
+.mut{color:var(--mut)}
+.bar{height:12px;background:var(--rule);border-radius:6px;overflow:hidden}.bar i{display:block;height:100%;background:var(--gold)}
+.funnel{display:grid;gap:8px}.funnel div{background:var(--wine);color:#f6ece4;padding:12px 16px;border-radius:8px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-inline:auto}
+.funnel b{color:#e2bf68}
+details{background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:12px 16px;margin:8px 0}
+summary{cursor:pointer;font-weight:600;min-height:28px}
+.day{font-weight:800;color:var(--gold);white-space:nowrap}
+html{scroll-padding-top:20px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:no-preference){.grow{transition:width .8s ease}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band hero"><div class="wrap">
+<h1>Қаралымыңыз бірінші 7 секундта жоғалуы мүмкін: <span class="gold">бастапқы деректі алғаш рет жинайық</span></h1>
+<p class="lede">@batyr_films (TikTok) және @batyrbek_mamekov (Instagram) аудиті. Сандарды автоматты түрде ала алмадым: TikTok бұл ортада ашылмайды, ал Instagram-ды оқуға рұқсат берілмеді. Сондықтан есеп нақты бар материалға сүйенеді: Gylym Ordasy музейіне арналған Рилс №1-дің талдауы. Статистика жоқ жердің бәрі <b class="gold">«дерек жоқ»</b> деп ашық белгіленген.</p>
+<div class="fig" id="tl" role="img" aria-label="Рилс №1-дің 89 секундтық уақыт сызығы"><svg id="tls"></svg></div>
+<p class="mut" style="font-size:13px;margin-top:8px">Дереккөз: review/reel_01_text.md, субтитр уақыттары. Ұстап қалу (retention) деректері әлі жоқ: бұл қауіп аймақтарының картасы, өлшенген нәтиже емес.</p>
+<nav class="nav" aria-label="Бөлімдер">
+<a href="#data">1. Деректер</a><a href="#audit">2. Рилс аудиті</a><a href="#aud">3. Аудитория</a><a href="#strat">4. Стратегия</a><a href="#week">5. Апталық жоспар</a><a href="#money">6. Клиент тарту</a><a href="#report">7. Есеп: 30/90 күн</a>
+</nav>
+</div></header>
+
+<section class="band" id="data"><div class="wrap">
+<h2>1. Платформаларды салыстыру: әзірге бос кесте</h2>
+<div class="alert"><b>Ашығын айтсам:</b> төмендегі сандардың ешқайсысы менде жоқ. Ойдан сан қоймадым. Кестені толтыру үшін <a href="#need">соңғы бөлімдегі</a> 9 скриншотты жіберіңіз. Сонда әр жолға салыстыру мен қорытынды қосамын.</div>
+<div class="scroll"><table>
+<thead><tr><th>Көрсеткіш (соңғы 30 күн)</th><th>TikTok @batyr_films</th><th>Instagram @batyrbek_mamekov</th><th>Қолданбада қай жерден табуға болады</th></tr></thead>
+<tbody id="mt"></tbody></table></div>
+<h3 style="margin-top:28px">Деректер келгенде платформаны қалай таңдаймыз</h3>
+<div class="grid" id="rules"></div>
+</div></section>
+
+<section class="band" id="audit" style="background:var(--card)"><div class="wrap">
+<h2>2. Рилс №1 аудиті «600 жылдық құмыраның сыры»</h2>
+<p>Видео: 1080×1920, 30 fps, қиюдан кейін ≈89,4 с, қазақ тілінде, жүргізуші кадрда отыр, @gylymordasy белгісі тұр. Бұл менде бар жалғыз контент дерегі, сондықтан төмендегі тұжырымдар осы видеоға ғана қатысты.</p>
+<div class="grid" id="aud1"></div>
+</div></section>
+
+<section class="band" id="aud"><div class="wrap">
+<h2>3. Аудитория: тексерілетін болжамдар</h2>
+<p>Аудитория туралы дерек жоқ: жас, жыныс, қала, белсенді уақыт. Сондықтан бұлар <b>болжамдар</b>. Әрқайсысының қасында оны қалай тексеру керегі жазылған.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Сегмент</th><th>Неге қызығады</th><th>Не әкеледі</th><th>Қалай тексеру керек</th></tr></thead><tbody id="seg"></tbody></table></div>
+<p class="mut">Белсенді уақыт: дерек жоқ. Деректер келгенге дейін сынақ ретінде Алматы уақытымен 12:30–13:30 және 19:30–21:30 аралығын қолданыңыз. Бұл жалпы бағдар ғана: 2 аптадан кейін Instagram-ның «Белсенді уақыт» графигімен және TikTok-тың «Followers activity» бөлімімен ауыстырыңыз.</p>
+</div></section>
+
+<section class="band" id="strat" style="background:var(--card)"><div class="wrap">
+<h2>4. Ортақ стратегия: бір видео, екі платформа, үш рубрика</h2>
+<div class="grid" id="pill"></div>
+<h3 style="margin-top:28px">Платформалардың рөлі</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Мәселе</th><th>TikTok</th><th>Instagram</th></tr></thead><tbody id="roles"></tbody></table></div>
+<h3 style="margin-top:28px">Вирусқа айналуы мүмкін 6 формат</h3>
+<div class="grid" id="fmt"></div>
+</div></section>
+
+<section class="band" id="week"><div class="wrap">
+<h2>5. Апталық жоспар: 5 видео, әрқайсысына хук, сценарий және CTA</h2>
+<p class="mut">Әр видео алдымен TikTok-қа, сол күні кешке Reels-ке жарияланады. TikTok логотипі болмауы керек: экспорт CapCut-тан таза файлмен жасалсын.</p>
+<div id="plan"></div>
+</div></section>
+
+<section class="band" id="money" style="background:var(--card)"><div class="wrap">
+<h2>6. Қаралымды тапсырысқа айналдыру</h2>
+<div class="grid">
+<div><h3>Сату шұңқыры: не өлшеу керек</h3>
+<div class="funnel" id="fun"></div>
+<p class="mut" style="font-size:14px">Әр қадамның нақты сандары жоқ. Бірінші аптада осы 5 санды кестеге жазыңыз, әлсіз буынды сол кезде табамыз.</p></div>
+<div><h3>Нақты әрекеттер</h3><ul id="acts"></ul></div>
+</div>
+</div></section>
+
+<section class="band" id="report"><div class="wrap">
+<h2>7. Аналитикалық есеп</h2>
+<div class="grid" id="swot"></div>
+<h3 style="margin-top:30px">30 күндік жоспар</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Апта</th><th>Негізгі міндет</th><th>Нәтиже (өлшенетін)</th></tr></thead><tbody id="p30"></tbody></table></div>
+<h3 style="margin-top:30px">90 күндік мақсаттар</h3>
+<p class="mut">Бастапқы сандар белгісіз болғандықтан, мақсаттардың көбі қазіргі деңгейге қатысты жазылды. Деректер келгенде нақты санға айналдырамын.</p>
+<div id="g90"></div>
+
+<h3 style="margin-top:30px" id="need">Толық талдау үшін маған жіберетін 9 скриншот</h3>
+<ol id="needl"></ol>
+</div></section>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const metrics=[
+["Жазылушылар саны және 30 күндегі өсімі","Профиль → ☰ → Creator tools → Analytics → Overview"],
+["Видео қаралымдары (жалпы)","Analytics → Overview → Video views"],
+["Профильге кірулер","Analytics → Overview → Profile views"],
+["Қамту / бірегей көрермендер","TikTok: Content → Reached audience · IG: Professional dashboard → Accounts reached"],
+["Жазылмағандардың қамту үлесі","IG: Accounts reached → Followers / Non-followers"],
+["Лайк / пікір / бөлісу / сақтау","Әр видеоның аналитикасы (Content → видео)"],
+["Орташа қарау уақыты және видеоны соңына дейін көргендер","TikTok: видео → Average watch time · IG: Reels → Watch time"],
+["Ең көп қаралған 5 видео","TikTok: Content (Views бойынша) · IG: Content you shared → Reels"],
+["Аудиторияның жасы, жынысы және қаласы","TikTok: Followers · IG: Audience"],
+["Белсенді сағаттар","TikTok: Followers activity · IG: Audience → Most active times"],
+["DM / сайт сілтемесі / қоңырау басулар","IG: Profile activity · TikTok: Profile → Link clicks"]];
+$('mt').innerHTML=metrics.map(m=>`<tr><td>${m[0]}</td><td class="na">дерек жоқ</td><td class="na">дерек жоқ</td><td class="mut">${m[1]}</td></tr>`).join('');
+
+const rules=[
+["Ашылу (discovery)","Қамтудың қанша бөлігі жазылмағандардан келеді? 60%-дан жоғары болса, платформа жаңа адамдарға көрсетіп жатыр деген сөз. Бұл платформада видео көбірек салу керек."],
+["Көрерменді ұстап қалу","Видео ұзындығына шаққандағы орташа қарау уақыты. Қай платформада ұзынырақ көрсе, сол жерге ұзын оқиғалық видеолар қойылады."],
+["Клиенттікке айналу","1000 қаралымға шаққанда профильге кіру мен DM саны. Тапсырыс деп жазатын платформаның бағасы қаралым көп платформадан жоғары."],
+["Шешім","Уақыттың 60%-ы клиент әкелетін платформаға, 40%-ы қамтуы тезірек өсетін платформаға бөлінеді. Деректер келгенге дейін видеоның бәрі екі жерге де салынады."]];
+$('rules').innerHTML=rules.map(r=>`<div class="card"><h3>${r[0]}</h3><p>${r[1]}</p></div>`).join('');
+
+const a1=[
+["g","Күшті","Жүргізуші кадрда, жеке бренд үшін өте маңызды","Адамның беті сенім тудырады. Бұл видео клиентке «мен кадрда да, кадр артында да жұмыс істеймін» дегенді көрсетеді."],
+["g","Күшті","Жақын кадрлар айтылған сөзге сәйкес келеді","Жылқы, сұңқар, өрнек айтылған кезде экранда сол көрінеді. Сондықтан қосымша B-roll қажет емес."],
+["g","Күшті","Субтитрде кілт сөз қалың қаріппен берілген, ақ фонда қара түсті","Дыбыссыз қарайтындар үшін (көпшілік солай көреді) мәтін оқылады."],
+["r","Қате","Аудио «Сәлем, құрметті көрермен» деп басталады (0–6,6 с)","Хук тек экрандағы жазуда тұр, ал дауыс сәлемдесумен басталады. Алғашқы 3 секундта сенетін ақпарат айтылмайды. Аудионы қиып, «Бұл құмыра 600 жыл бұрын жасалған, ал бетінде…» деп бастаңыз."],
+["r","Қате","Ұзындығы 89 с","Жаңа аккаунт үшін бұл ұзын. Дәл осы сюжеттен 35–45 с нұсқа жасауға болады: хук → 3 бейне (жылқы, қабылан, сұңқар) → тұжырым → CTA. Толық нұсқаны YouTube-қа немесе IG-да карусельге қалдырыңыз."],
+["r","Қате","CTA офлайнға шақырады («музейде күтеміз»)","Әлеуметтік желіге әрекет жоқ: сақтау, пікір, жазылу сұралмайды. Ұсыныс: «Қалай ойлайсыз, бұл кімнің ыдысы болған? Пікірге жазыңыз. Келесі экспонат ертең»."],
+["","Тексеру керек","Видео кімнің аккаунтына жарияланады?","Белгі @gylymordasy. Егер видео тек музей парағында шықса, сіздің аккаунтыңыз жазылушы алмайды. Collab-пен жариялау (IG Collab / TikTok-та авторды белгілеу) немесе өзіңізге «қалай түсірдім» нұсқасын жасау керек."],
+["","Тексеру керек","Терминдердің ⚠️ белгісі бар 3 жері","«Отырар қалашығынан», «әрі ерттелген», «ең маңызды тұжырым». Ғылыми контенттегі қате пікірдегі сенімді бұзады. Жарияламас бұрын музей маманына тексертіңіз."]];
+$('aud1').innerHTML=a1.map(x=>`<div class="card"><span class="tag ${x[0]}">${x[1]}</span><h3 style="margin-top:8px">${x[2]}</h3><p>${x[3]}</p></div>`).join('');
+
+const seg=[
+["Тарих пен мәдениетке қызығатын 18–34 жастағы қазақ тілді көрермен","Ұлттық бірегейлік, «біздің бабалар» тақырыбы","Қаралым, бөлісу, жазылу","Видеоны бөліскендер саны (shares) + IG Audience бөліміндегі жас"],
+["Мұғалімдер, студенттер, ата-аналар","Сабаққа қолдануға болатын қысқа материал","Сақтау","Сақтаулар саны ÷ қаралым. Тарих видеоларында бұл жоғары болуы керек"],
+["Бизнес және мекемелер (музей, кафе, бренд, әкімдік)","Өз брендіне осындай видео алғысы келеді","DM, тапсырыс","DM-да «бағасы қанша?» деген хабарламалар саны"],
+["Басқа видеографтар / жаңадан бастаушылар","Монтаж, жарық, субтитр техникасы","Жазылу, коллаборация","«Қалай түсірдіңіз?» деген пікірлер саны"]];
+$('seg').innerHTML=seg.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('');
+
+const pill=[
+["50%","«Тарих 60 секундта»","Музей экспонаттары: бір видео — бір зат, бір құпия. Бұл қамту әкелетін негізгі рубрика және бұрыннан бар ресурсты қолданады (Рилс №1 сияқты)."],
+["30%","«Кадр артында»","Сол видеоның қалай түсірілгені: жарық, камера, монтажға дейін және кейін. Бұл видеографиялық шеберлікті көрсетеді, сондықтан клиент осы рубрикадан келеді."],
+["20%","«Кейс және ұсыныс»","Клиентке жасалған видеолар: нәтижесі, процесі, пікірі. Соңында тікелей ұсыныс беріледі: «Бизнесіңізге осындай видео керек пе? Директке "ВИДЕО" деп жазыңыз»."]];
+$('pill').innerHTML=pill.map(p=>`<div class="card"><div class="bar" aria-hidden="true"><i class="grow" style="width:${p[0]}"></i></div><h3 style="margin-top:12px">${p[1]} · ${p[0]}</h3><p>${p[2]}</p></div>`).join('');
+
+const roles=[
+["Негізгі рөлі","Жаңа адамдар (қамту, вирустық әлеует)","Сенім, портфолио, DM арқылы тапсырыс"],
+["Видео ұзындығы","20–45 с","30–60 с + карусельдер"],
+["Тіл/стиль","Жылдам, тренд дыбыстар, сұрақ-пікір","Эстетикалық, сақтауға лайық, collab"],
+["Профиль","Bio-да рубрикалар, сілтеме","Highlights: Портфолио · Баға · Пікірлер · Байланыс"],
+["Негізгі KPI","Қамтудағы жазылмағандардың үлесі, бөлісу","Профильге кіру → DM → тапсырыс"]];
+$('roles').innerHTML=roles.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('');
+
+const fmt=[
+["«Бұл не екенін тапшы»","Алғашқы 3 с: затты түсіндірмей көрсету. Пікірде жауап жазғысы келгендер көп болады, ал пікір алгоритмге сигнал береді."],
+["Сан + құпия","«600 жыл», «1 грамм алтын», «2000 жылдық». Сан көрерменді тоқтатады."],
+["Дейін / кейін","Шикі кадр → дайын кинематографиялық кадр. Видеограф үшін ең күшті сату форматы."],
+["Миф пен шындық","«Көшпенділер қыш ыдыс жасамаған» деген пікір → дәлел. Пікірде пікірталас басталады."],
+["Бір сұрақ, бір ғалым","Музей маманына 1 сұрақ, 30 с жауап. Сериялық формат, сондықтан келесі видеоны күтеді."],
+["Телефон мен камера","Бір кадрды телефонмен және камерамен түсіріп салыстыру. Бөлісу жиі болатын формат."]];
+$('fmt').innerHTML=fmt.map(f=>`<div class="card"><h3>${f[0]}</h3><p>${f[1]}</p></div>`).join('');
+
+const plan=[
+["Дс","Тарих 60 с","600 жылдық құмыраның сыры (Рилс №1-дің 40 с нұсқасы)","«Бұл құмыраны 600 жыл бұрын біреу қолдан құйған, ал бетіндегі суретте бір құпия бар.»","Құмыраға жақын кадр → Отырар, XIV–XV ғ. → жылқы, қабылан, сұңқар бейнелері → «ақсүйектердің аңшылығы» деген тұжырым → бояу жоқ, қалыппен құйылған.","«Бұл кімнің ыдысы болған деп ойлайсыз? Пікірге жазыңыз.»"],
+["Ср","Кадр артында","Музей экспонатын 1 камерамен қалай түсірдім","«Бұл кадрдың артында 1 шам мен 1 ақ парақ қана тұр.»","Дайын кадр → кең план: жарық схемасы → объектив, баптаулар → монтаждағы түс түзету → дейін/кейін.","«Сақтап қойыңыз, келесі түсірілімде керек болады.»"],
+["Бс","Тарих 60 с","«Бұл не екенін тапшы»: жаңа экспонат","«90% адам бұл заттың не екенін таппайды.»","Затты 3 бұрыштан көрсету, жауап айтылмайды → 3 нұсқа экранда → кідіріс → жауабы мен тарихы.","«Тапқан болсаңыз пікірге жазыңыз. Жауабы видеоның соңында.»"],
+["Жм","Кейс","Бизнеске 1 күнде 5 рилс түсірдім (немесе музейге жасалған жұмыс)","«Бір күнде бір мекемеге 5 видео түсірдім, сосын олардың қаралымы…»","Тапсырыс → түсірілім жоспары → 15 с B-roll монтажы → дайын рилстер → нәтиже (тек нақты сан болса, клиенттің рұқсатымен).","«Бизнесіңізге керек пе? Директке "ВИДЕО" деп жазыңыз.»"],
+["Сб","Тарих / тренд","Миф пен шындық: «Көшпенділерде қыш ыдыс болмаған»","«Көшпенділер қыш ыдыс жасамаған дейді. Мына құмыра оны жоққа шығарады.»","Мифті айту → дәлел ретінде экспонат → ғалымның 1 сөйлемі → қорытынды.","«Келісесіз бе? Досыңызға жіберіңіз, ол не дейді екен.»"]];
+$('plan').innerHTML=plan.map(p=>`<details${p[0]=='Дс'?' open':''}><summary><span class="day">${p[0]}</span> · ${p[1]} · ${p[2]}</summary>
+<table class="stack" style="margin-top:10px"><thead><tr><th>Бөлім</th><th>Мазмұны</th></tr></thead><tbody>
+<tr><td>Хук (0–3 с)</td><td><b>${p[3]}</b></td></tr><tr><td>Сценарий</td><td>${p[4]}</td></tr><tr><td>CTA</td><td>${p[5]}</td></tr></tbody></table></details>`).join('')
++`<p class="mut" style="margin-top:12px">Сс, Жс: 3–4 сторис (сауалнама, «кадр артында», келесі видеоның анонсы). Бұл көрерменмен байланысты сақтайды, жаңа видео түсіруді қажет етпейді.</p>`;
+
+const fun=[["Қаралым","дерек жоқ",100],["Профильге кіру","дерек жоқ",80],["Жазылу","дерек жоқ",62],["DM / сілтеме басу","дерек жоқ",45],["Тапсырыс","дерек жоқ",30]];
+$('fun').innerHTML=fun.map(f=>`<div style="width:${f[2]}%"><span>${f[0]}</span><b>${f[1]}</b></div>`).join('');
+
+const acts=[
+"Bio-ны бір сөйлеммен жазу: «Видеограф | Брендтерге, музейлерге рилстер | Тапсырыс үшін директ». Екі аккаунтта да бірдей болсын.",
+"Instagram Highlights: Портфолио, Баға/пакеттер, Пікірлер, Түсірілім процесі.",
+"Кілт сөзі бар CTA («ВИДЕО» деп жазыңыз): DM-нан қанша клиент келгенін санауға мүмкіндік береді.",
+"3 қызмет пакетін жасау (мысалы: 1 рилс · 4 рилс/ай · күндік түсірілім). Бағасын өзіңіз қойыңыз, мен баға ұсынбаймын, себебі нарық деректері жоқ.",
+"Gylym Ordasy жұмысын портфолио-кейс ретінде көрсету (мекеменің рұқсатымен): мемлекеттік мекемемен жұмыс істегеніңіз басқа мекемелерге сенім береді.",
+"Әр аптада 10 жергілікті бизнеске (кафе, клиника, салон) олардың өз кадрымен жасалған 10 секундтық видео үлгісін DM арқылы жіберу.",
+"Әр тапсырыстан кейін клиенттен пікір алу (видео немесе скриншот) және оны Highlights-қа қосу. Пікірді ойдан жазбау."];
+$('acts').innerHTML=acts.map(a=>`<li>${a}</li>`).join('');
+
+const swot=[
+["Қазіргі жағдай","Екі аккаунт бар: TikTok @batyr_films (видеограф бренді), Instagram @batyrbek_mamekov (жеке есім). Ғылым ордасы музейі үшін субтитрі мен хугы бар сапалы рилс өндірісі жолға қойылған. Сандық статистика: дерек жоқ."],
+["Күшті жақтары","Кадрда сөйлей алатын жүргізуші. Түсірілім мен монтаж сапасы жоғары. Бәсекелесі аз тақырып: қазақ тіліндегі археология. Мемлекеттік мекемемен жұмыс тәжірибесі."],
+["Әлсіз жақтары / қателер","Екі аккаунттың аты әртүрлі, сондықтан бір бренд болып танылмайды. Рилс №1: алғашқы 6 с сәлемдесуге кетеді, 89 с ұзын, CTA әлеуметтік желіге бағытталмаған. Видео музей атынан шығады, сіздің атыңыз көрінбеуі мүмкін."],
+["Өсу мүмкіндіктері","Музей экспонаттарының шексіз сериясы (әр апта сайын жаңа контент). «Кадр артындағы» видеолар арқылы B2B тапсырыстар. Collab жариялау арқылы музейдің аудиториясын өз аккаунтыңызға тарту."]];
+$('swot').innerHTML=swot.map(s=>`<div class="card"><h3>${s[0]}</h3><p>${s[1]}</p></div>`).join('');
+
+const p30=[
+["1-апта","Деректерді жинау + профильдерді ретке келтіру: аты, bio, highlights, 9 скриншот. Рилс №1-дің 40 с нұсқасы.","Толтырылған бастапқы кесте · 5 видео"],
+["2-апта","Апталық жоспар бойынша 5 видео. Әр видеоны екі платформада жариялап, хуктарды A/B тексеру (бір видео, 2 түрлі хук).","Ең жақсы хук анықталады (3 с ұстап қалу бойынша)"],
+["3-апта","Ең жақсы рубриканы 2 есе көбейту. Музеймен бірге 2 collab жариялау. 10 бизнеске DM.","Профильге кіру +, бірінші DM сұраулары"],
+["4-апта","Есеп: 4 аптаны салыстыру, платформаға уақыт бөлуді (60/40) бекіту, 3 пакетті жариялау.","20 видео · бірінші тапсырыс(тар) · 2-айдың жоспары"]];
+$('p30').innerHTML=p30.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('');
+
+const g90=[
+["Жариялау тұрақтылығы: 60 видео (аптасына 5)",100,"Толықтай сіздің қолыңызда"],
+["Орташа қаралым: қазіргі деңгейден ×2",50,"Бастапқы сан белгісіз, 1-аптадан кейін нақтыланады"],
+["Жазылушы өсімі: айына қазіргіден +50%",50,"Бастапқы сан белгісіз"],
+["DM арқылы тапсырыс сұраулары: аптасына кемінде 3",30,"«ВИДЕО» кілт сөзімен саналады"],
+["Ақылы клиенттер: 90 күнде кемінде 5, оның 2-еуі тұрақты (ай сайынғы пакет)",20,"Музейден басқа мекемелер"]];
+$('g90').innerHTML=g90.map(g=>`<div class="card" style="margin:10px 0"><div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap"><b>${g[0]}</b><span class="mut" style="font-size:14px">${g[2]}</span></div><div class="bar" style="margin-top:10px" aria-label="Қолжетімділік деңгейі"><i class="grow" style="width:${g[1]}%"></i></div></div>`).join('')
++`<p class="mut" style="font-size:13px">Жолақ мақсатқа жету оңай ма, соны көрсетеді: толық жолақ бәрі өз қолыңызда дегенді білдіреді, қысқа жолақ нәтиже нарыққа көбірек тәуелді дегенді білдіреді. Бұл баға, өлшенген сан емес.</p>`;
+
+const need=["TikTok Analytics → Overview (Last 28 days): қаралым, профильге кіру, лайк, пікір, бөлісу","TikTok → Content: соңғы видеолар қаралым бойынша сұрыпталған","TikTok → ең көп және ең аз қаралған 2 видеоның аналитикасы (Average watch time, Watched full video, For You %)","TikTok → Followers: жас, жыныс, қала, белсенді сағаттар","Instagram → Professional dashboard → Insights overview (30 күн)","Instagram → Accounts reached: Followers / Non-followers және контент түрлері","Instagram → ең жақсы 3 Reels аналитикасы (Plays, Watch time, Shares, Saves)","Instagram → Audience: жас, қала, Most active times","Қазіргі тапсырыстар: соңғы 3 айда қанша клиент келді, қайдан келді (IG, TikTok, таныс) және орташа чек"];
+$('needl').innerHTML=need.map(n=>`<li>${n}</li>`).join('');
+
+/* timeline */
+const s=$('tls');
+const seg2=[[0,6.6,"Сәлемдесу","#7a5a5a"],[6.6,15,"Контекст: Отырар, XIV–XV ғ.","#a8823a"],[15,35,"Бейнелер: жылқы, қабылан, сұңқар","#c79a3e"],[35,59,"Ғалымдардың тұжырымы","#a8823a"],[59,84,"Жасалу техникасы","#8a6a3a"],[84,89.4,"CTA","#d7262e"]];
+const draw=()=>{const W=s.clientWidth,H=s.clientHeight,pad=16,T=89.4,x=t=>pad+(W-2*pad)*t/T,y0=H*0.42,h=Math.min(46,H*0.2),sm=W<520;
+let o=`<rect x="${x(0)}" y="${y0-h-34}" width="${x(3)-x(0)}" height="${h+68}" fill="#d7262e22" stroke="#d7262e" stroke-dasharray="4 3"/>`;
+o+=`<text x="${x(3)+6}" y="${y0-h-18}" fill="#ffb3b6" font-size="13" font-weight="600">${sm?'0–3 с: «Сәлем»':'0–3 с хук аймағы: дауыс «Сәлем» деп басталады'}</text>`;
+seg2.forEach((g,i)=>{const a=x(g[0]),b=x(g[1]);o+=`<rect x="${a}" y="${y0-h/2}" width="${Math.max(1,b-a-2)}" height="${h}" rx="4" fill="${g[3]}"/>`;
+const lab=sm?(i==0?"Сәлем":i==5?"CTA":""):g[2];const ly=y0+h/2+20+(i%2)*18;if(lab)o+=`<text x="${a+2}" y="${ly}" fill="#f6ece4" font-size="${sm?11:13}">${lab}</text>`});
+[0,15,30,45,60,75,89].forEach(t=>{if(sm&&t%30)return;o+=`<text x="${x(t)}" y="${H-10}" fill="#d9c7bc" font-size="12" text-anchor="${t==0?'start':t==89?'end':'middle'}">${t} с</text>`});
+o+=`<text x="${x(89.4)}" y="${y0-h/2-10}" fill="#e2bf68" font-size="13" font-weight="600" text-anchor="end">${sm?'89 с':'89 с: ұсынылатын ұзындық 35–45 с'}</text>`;
+o+=`<line x1="${x(45)}" x2="${x(45)}" y1="${y0-h/2-4}" y2="${y0+h/2+4}" stroke="#e2bf68" stroke-width="2"/>`;
+s.innerHTML=o};
+const ro=new ResizeObserver(draw);ro.observe(s);
+}
+</script>
+</body>
+</html>
